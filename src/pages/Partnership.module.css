@@ -1,0 +1,102 @@
+.targets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.targetCard {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s;
+  backdrop-filter: blur(20px);
+}
+.targetCard:hover { border-color: rgba(201,162,39,0.5); transform: translateY(-5px); }
+.targetIcon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+.targetCard h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+.targetCard p  { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.tier {
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  transition: transform 0.3s;
+}
+.tier:hover { transform: translateY(-5px); }
+
+.gold   { background: linear-gradient(135deg, rgba(201,162,39,0.15), rgba(201,162,39,0.05)); border: 1px solid rgba(201,162,39,0.5); }
+.silver { background: linear-gradient(135deg, rgba(180,180,200,0.1), rgba(180,180,200,0.03)); border: 1px solid rgba(180,180,200,0.3); }
+.bronze { background: linear-gradient(135deg, rgba(180,100,50,0.1), rgba(180,100,50,0.03)); border: 1px solid rgba(180,100,50,0.3); }
+
+.tierBadge {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+.gold   .tierBadge { background: rgba(201,162,39,0.2); color: var(--gold-light); }
+.silver .tierBadge { background: rgba(180,180,200,0.2); color: #c0c0d0; }
+.bronze .tierBadge { background: rgba(180,100,50,0.2); color: #d4845a; }
+
+.tierPrice {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--white);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.tierPrice small { font-size: 0.9rem; color: var(--muted); }
+.tierSub { font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem; }
+
+.tierPerks {
+  list-style: none;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.tierPerks li {
+  font-size: 0.83rem;
+  color: var(--muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.tierPerks li::before { content: '✓'; color: var(--gold-light); font-weight: 700; flex-shrink: 0; }
+
+.tableWrap {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+@media (max-width: 1000px) {
+  .targets { grid-template-columns: repeat(2, 1fr); }
+  .tiers   { grid-template-columns: 1fr; gap: 1.2rem; }
+}
+@media (max-width: 768px) {
+  .targets   { grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .targetCard { padding: 1.4rem 1rem; }
+  .targetIcon { font-size: 2rem; margin-bottom: 0.6rem; }
+  .targetCard h3 { font-size: 0.88rem; }
+  .targetCard p  { font-size: 0.78rem; }
+  .tier { padding: 2rem 1.5rem; }
+  .tierPrice { font-size: 1.5rem; }
+}
+@media (max-width: 420px) {
+  .targets { grid-template-columns: 1fr; }
+}

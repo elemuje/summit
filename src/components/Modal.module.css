@@ -1,0 +1,50 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 1rem;
+}
+.box {
+  background: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  max-width: 480px;
+  width: 100%;
+  animation: popIn 0.3s ease;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.icon { font-size: 3rem; margin-bottom: 1rem; }
+.title {
+  font-family: 'Orbitron', monospace;
+  color: var(--gold-light);
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+}
+.msg { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+.close {
+  margin-top: 2rem;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--deep-blue);
+  border: none;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.close:hover { transform: translateY(-2px); }

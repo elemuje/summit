@@ -1,0 +1,168 @@
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+.tab {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.tab:hover { border-color: var(--gold-light); color: var(--gold-light); }
+.tabActive {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+  border-color: var(--gold);
+  color: var(--deep-blue);
+}
+
+.dayContent { min-height: 400px; }
+
+.theme {
+  text-align: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  margin-bottom: 2.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.sessions { display: flex; flex-direction: column; gap: 1rem; }
+
+.sessionRow {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  position: relative;
+}
+.sessionRow::before {
+  content: '';
+  position: absolute;
+  left: 179px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.sessionTime {
+  text-align: right;
+  padding-right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.sessionTime span {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  color: var(--gold-light);
+  display: block;
+}
+.sessionTime small { font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+
+.sessionCard {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  backdrop-filter: blur(20px);
+  transition: all 0.3s;
+  margin-left: 1.5rem;
+}
+.sessionCard:hover { border-color: rgba(201,162,39,0.4); transform: translateX(5px); }
+.sessionCard h4 { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem; }
+.sessionCard p  { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+/* ─── TRACKS ─── */
+.tracks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.track {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+  backdrop-filter: blur(20px);
+}
+.track:hover { transform: translateY(-5px); }
+.track::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.t_gold::before  { background: linear-gradient(135deg, var(--gold-light), transparent); }
+.t_cyan::before  { background: linear-gradient(135deg, var(--cyan), transparent); }
+.t_green::before { background: linear-gradient(135deg, var(--green), transparent); }
+.t_red::before   { background: linear-gradient(135deg, #ff6b6b, transparent); }
+
+.trackIcon  { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.trackLabel {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.t_gold  .trackLabel { color: var(--gold-light); }
+.t_cyan  .trackLabel { color: var(--cyan); }
+.t_green .trackLabel { color: var(--green); }
+.t_red   .trackLabel { color: #ff8f8f; }
+
+.trackName  {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.8rem;
+}
+.trackTopics { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.trackTopics li {
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-left: 1rem;
+  position: relative;
+}
+.trackTopics li::before { content: '→'; position: absolute; left: 0; color: var(--gold-dim); font-size: 0.75rem; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .tracks { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .sessionRow { grid-template-columns: 1fr; gap: 0.4rem; }
+  .sessionRow::before { display: none; }
+  .sessionTime { text-align: left; padding: 0; flex-direction: row; align-items: center; gap: 0.6rem; }
+  .sessionTime small { margin-top: 0; }
+  .sessionCard { margin-left: 0; padding: 1rem 1.2rem; }
+  .sessionCard h4 { font-size: 0.85rem; }
+  .sessionCard p  { font-size: 0.78rem; }
+  .tracks { grid-template-columns: 1fr; }
+  .tab { font-size: 0.72rem; padding: 0.6rem 1rem; }
+  .theme { font-size: 0.75rem; }
+}
+@media (max-width: 420px) {
+  .tabs { flex-direction: column; align-items: stretch; }
+  .tab  { text-align: center; }
+}

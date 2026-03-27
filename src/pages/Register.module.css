@@ -1,0 +1,83 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.benefits {}
+
+.benefitsTitle {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.9rem;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.benefitItem {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.8rem;
+}
+.benefitIcon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(201,162,39,0.2), rgba(201,162,39,0.05));
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.benefitItem h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+.benefitItem p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+.formBox {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+.formTitle {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 2rem;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+.disclaimer {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 768px) {
+  .formBox { padding: 1.8rem 1.3rem; border-radius: 14px; }
+  .formTitle { font-size: 0.88rem; margin-bottom: 1.4rem; }
+  .benefitItem { gap: 0.8rem; margin-bottom: 1.4rem; }
+  .benefitIcon { width: 38px; height: 38px; font-size: 1rem; }
+  .benefitItem h4 { font-size: 0.85rem; }
+  .benefitItem p  { font-size: 0.78rem; }
+}
+@media (max-width: 420px) {
+  .formBox { padding: 1.4rem 1rem; }
+}

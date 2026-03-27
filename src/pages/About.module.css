@@ -1,0 +1,80 @@
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  backdrop-filter: blur(20px);
+  transition: border-color 0.3s;
+}
+.card:hover { border-color: rgba(201,162,39,0.4); }
+.cardTitle {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.cardText { color: var(--muted); font-size: 0.95rem; line-height: 1.9; }
+
+.challenges {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.challenge {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  backdrop-filter: blur(20px);
+  transition: transform 0.3s;
+  border-left-width: 3px;
+  border-left-style: solid;
+}
+.challenge:hover { transform: translateX(5px); }
+.c_gold  { border-left-color: var(--gold-light); }
+.c_cyan  { border-left-color: var(--cyan); }
+.c_green { border-left-color: var(--green); }
+.c_red   { border-left-color: #ff6b6b; }
+.challengeTitle {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.05em;
+}
+.challengeList { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.challengeList li {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding-left: 1rem;
+  position: relative;
+}
+.challengeList li::before { content: '›'; position: absolute; left: 0; color: var(--gold-light); }
+
+.tableWrap {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .card  { padding: 1.8rem 1.4rem; }
+  .challenges { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .challenges { grid-template-columns: 1fr; }
+}
